@@ -12,11 +12,7 @@ const Task: FC<Props> = ({ task }) => {
   const { title, id, columnId } = task;
   const { isDragging, drag } = useDragTask(columnId, id);
   const { open, handleClose, handleOpen } = useOpen();
-  const {
-    handleOpen: handleModalOpen,
-    handleClose: handleModalClose,
-    open: modalOpen,
-  } = useOpen();
+  const { handleOpen: handleModalOpen, handleClose: handleModalClose, open: modalOpen } = useOpen();
   const { updateTaskTitle } = useTask();
 
   const handleOpenEdit = (event: SyntheticEvent) => {
@@ -44,7 +40,15 @@ const Task: FC<Props> = ({ task }) => {
           })}
           onClick={handleOpenModal}
         >
-          <div className="group flex justify-between items-center shadow-sm hover:shadow-md px-3 py-2 rounded-lg mb-2 bg-white text-sm text-neutral-800 cursor-pointer transition">
+          <div
+            className={cn(
+              {
+                'h-10': !open,
+                'h-full': open,
+              },
+              'group flex justify-between items-center shadow-sm hover:shadow-md px-3 py-2 rounded-lg mb-2 bg-white text-sm text-neutral-800 cursor-pointer transition',
+            )}
+          >
             {!open ? (
               <div className="flex items-center justify-between w-full">
                 {title}

@@ -6,9 +6,10 @@ import { useApi } from './useApi';
 export const useColumn = (id: string) => {
   const { handleOpen, handleClose, open } = useOpen();
   const { updateColumnTitleMutation } = useApi();
-  const [, drop] = useDrop({
+  const [{ isOver }, drop] = useDrop({
     accept: DROP_TYPES.TASK,
     drop: () => ({ id }),
+    collect: (monitor) => ({ isOver: monitor.isOver() }),
   });
 
   const handleUpdateColumnTitle = (newTitle: string) => {
@@ -21,5 +22,6 @@ export const useColumn = (id: string) => {
     handleUpdateColumnTitle,
     open,
     drop,
+    isOver,
   };
 };

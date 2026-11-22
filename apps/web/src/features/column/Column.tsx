@@ -5,13 +5,18 @@ import AddTask from '@/features/column/components/AddTask/AddTask';
 import { Props } from '@/features/column/types';
 import { useColumn } from '@/features/column/useColumn';
 import Task from '@/features/task/Task';
+import { cn } from '@/lib/utils';
 
 const Column: FC<Props> = ({ title, id, tasks }) => {
-  const { handleUpdateColumnTitle, handleOpen, handleClose, open, drop } = useColumn(id);
+  const { handleUpdateColumnTitle, handleOpen, handleClose, open, drop, isOver } = useColumn(id);
 
   return drop(
     <div>
-      <UiCard className="w-68 shrink-0 bg-[#f1f2f4] text-neutral-900">
+      <UiCard
+        className={cn('w-68 shrink-0 bg-[#f1f2f4] text-neutral-900 transition', {
+          'ring-2 ring-blue-400 bg-blue-50': isOver,
+        })}
+      >
         <CardHeader className="p-2 pb-1">
           <CardTitle>
             {open ? (
@@ -23,7 +28,7 @@ const Column: FC<Props> = ({ title, id, tasks }) => {
                 onSave={handleUpdateColumnTitle}
               />
             ) : (
-              <p className="cursor-pointer px-2 py-1 text-sm font-semibold" onClick={handleOpen}>
+              <p className="cursor-pointer p-1 text-sm font-semibold" onClick={handleOpen}>
                 {title}
               </p>
             )}

@@ -1,4 +1,4 @@
-export type UpdateTaskData = {
+export type UpdateTaskRequest = {
   title?: string;
   description?: string;
   columnId?: string;
