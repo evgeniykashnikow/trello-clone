@@ -1,12 +1,21 @@
-import { buildApp } from './app.js';
+import { createServer } from 'node:http';
+import { getTasks, getTaskById, createTaskApi } from '@/controllers/tasks.js';
 
-const port = Number(process.env.PORT ?? 3000);
+const server = createServer(async (req, res) => {
+  const { method, url } = req;
 
-const app = await buildApp();
+  if (method === 'GET' && url === '/tasks') {
+    getTasks(res);
+  } else if (method === 'GET' && url?.startsWith('/tasks/')) {
+    const id = url.split('/tasks/')[1];
+    getTaskById(res, id);
+  } else if (method === 'POST' && url === '/tasks') {
+    await createTaskApi(req, res);
+  } else {
+    res.writeHead(404);
+    res.end('Not Found');
+    return;
+  }
+});
 
-try {
-  await app.listen({ port, host: '0.0.0.0' });
-} catch (err) {
-  app.log.error(err);
-  process.exit(1);
-}
+server.listen(3000);
